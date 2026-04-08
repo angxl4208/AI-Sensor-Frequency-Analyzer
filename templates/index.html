@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Voice Frequency Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎤 AI Voice Signal Analyzer</h1>
+            <p>Real-time frequency analysis and signal processing</p>
+        </div>
+
+        <div class="control-panel">
+            <div class="button-group">
+                <button id="recordBtn">🔴 Start Recording</button>
+                <button id="stopBtn" disabled>⏹ Stop Recording</button>
+                <button id="downloadBtn" disabled>📥 Download Results</button>
+            </div>
+            <div id="statusMessage" class="status info" style="display: none;"></div>
+        </div>
+
+        <div id="statsContainer" style="display: none;">
+            <div class="stats-grid" id="statsGrid"></div>
+        </div>
+
+        <div id="chartsContainer" class="charts-container" style="display: none;">
+            <div class="chart-box">
+                <h3>Original Signal</h3>
+                <canvas id="signalChart"></canvas>
+            </div>
+            <div class="chart-box">
+                <h3>Filtered Signal</h3>
+                <canvas id="filteredChart"></canvas>
+            </div>
+            <div class="chart-box">
+                <h3>FFT Spectrum</h3>
+                <canvas id="fftChart"></canvas>
+            </div>
+            <div class="chart-box">
+                <h3>Power Spectral Density</h3>
+                <canvas id="psdChart"></canvas>
+            </div>
+        </div>
+
+        <div id="noDataMessage" class="no-data">
+            <p>👆 Click "Start Recording" to begin analysis</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
